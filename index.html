@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Nakshatra Aspire Vatva Co-operative Housing Service Society Ltd.</title>
+  <style>
+    /* ========== Global Styles ========== */
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* ========== Header & Nav ========== */
+    header {
+      background-color: #E20B1A;
+      color: white;
+      padding: 20px 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: box-shadow 0.3s ease, padding 0.3s ease;
+    }
+
+    header.scrolled {
+      box-shadow: 0 6px 15px rgba(0,0,0,0.35);
+      padding: 15px 15px;
+    }
+
+    nav {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 4px 0;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      left: 0;
+      bottom: -2px;
+      background-color: #FFD700;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after,
+    nav a.active-link::after {
+      width: 100%;
+    }
+
+    nav a:hover,
+    nav a.active-link {
+      color: #FFD700;
+    }
+
+    /* ========== Sections ========== */
+    section {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      scroll-margin-top: 100px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      color: #E20B1A;
+      border-left: 4px solid #E20B1A;
+      padding-left: 10px;
+      margin-bottom: 15px;
+    }
+
+    h3 {
+      color: #E20B1A;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      font-size: 18px;
+      border-left: 3px solid #E20B1A;
+      padding-left: 8px;
+    }
+
+    p {
+      line-height: 1.6;
+      margin: 15px 0;
+    }
+
+    /* ========== Footer ========== */
+    footer {
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+      background-color: #222;
+      color: white;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    /* ========== Floating Buttons ========== */
+    .call-button, .whatsapp-button, .email-button {
+      position: fixed;
+      bottom: 20px;
+      padding: 14px 20px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      text-decoration: none;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      animation: float 2.5s infinite ease-in-out;
+    }
+
+    .call-button { right: 20px; background-color: #E20B1A; color: white; }
+    .whatsapp-button { left: 20px; background-color: #25D366; color: white; }
+    .email-button { left: 50%; transform: translateX(-50%); background-color: #0078d7; color: white; }
+
+    .call-button:hover, .whatsapp-button:hover, .email-button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ========== Play Store Badge ========== */
+    .store-section {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .store-section img {
+      height: 60px;
+      transition: transform 0.2s ease;
+    }
+
+    .store-section img:hover { transform: scale(1.05); }
+
+    /* ========== QR Modal ========== */
+    #qrModal {
+      display:none;
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.7);
+      justify-content:center;
+      align-items:center;
+      z-index:3000;
+    }
+
+    #qrModal div {
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      text-align:center;
+      max-width:300px;
+      position:relative;
+    }
+
+    #qrModal span {
+      position:absolute;
+      top:10px;
+      right:15px;
+      font-size:22px;
+      cursor:pointer;
+    }
+
+    #qrModal img {
+      width:200px;
+      height:200px;
+    }
+
+    /* ========== Responsive Design ========== */
+    @media (max-width: 768px) {
+      header { font-size: 18px; padding: 15px; }
+      nav a { font-size: 14px; margin: 6px; }
+      section { padding: 20px; margin: 20px; }
+      .store-section img { height: 50px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    The Nakshatra Aspire Vatva Co-operative Housing Service Society Ltd.
+    <nav>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms</a>
+      <a href="#refund">Refund Policy</a>
+    </nav>
+  </header>
+
+  <!-- About Us -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>
+      The Nakshatra Aspire Vatva Co-operative Housing Service Society Ltd. is a Society Management solution designed 
+      for residents, committee members, and administrators. Our mission is to simplify maintenance payments, communication, and promote transparency within the community.
+    </p>
+  </section>
+
+  <!-- Contact Us -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p><strong>Society Name:</strong><br>THE NAKSHATRA ASPIRE VATVA CO OPERATIVE HOUSING SERVICE SOCIETY LTD.</p>
+    <p><strong>Address:</strong><br>OPP. PRATHAM SKY FLAT, NEAR POOJA BUNGALOW,<br>NEAR BHAMARIYA KUVA CHAR RASTA, NEW NAROL,<br>AHMEDABAD-382405</p>
+    <p><strong>Phone:</strong><br><a href="tel:+918780485752">+91 87804 85752</a></p>
+    <p><strong>Email:</strong><br><a href="mailto:applicationnakshatra@gmail.com">applicationnakshatra@gmail.com</a></p>
+    <p><strong>WhatsApp:</strong><br><a href="https://wa.me/918780485752?text=Hello%20Nakshatra%20Aspire%20Team" target="_blank">Chat on WhatsApp</a></p>
+  </section>
+
+  <!-- Privacy Policy -->
+  <section id="privacy">
+    <h2>Privacy Policy</h2>
+    <p>Welcome to the Nakshatra Aspire Society Management App. This app is designed exclusively for society members to manage maintenance payments, view history, and access important information. We respect your privacy and are committed to protecting your personal information.</p>
+    <h3>Information Collection & Usage</h3>
+    <p>We only collect information necessary for society management purposes, such as member details, block/flat/shop information, and payment records. Your information will <strong>never be sold, shared, or misused</strong>. It is used strictly for reference within the society.</p>
+    <h3>Data Security</h3>
+    <p>All data is stored securely and used solely for administrative and member-related communication. We implement measures to protect your information from unauthorized access.</p>
+    <h3>Third-Party Services</h3>
+    <p>The app may use trusted third-party services (like Firebase for authentication and secure payment processing). These services follow their own privacy policies in compliance with data protection laws.</p>
+  </section>
+
+  <!-- Terms -->
+  <section id="terms">
+    <h2>Terms & Conditions</h2>
+    <p>By using the Nakshatra Aspire app/website, you agree to comply with your society's rules and regulations. Payments and communications are strictly for official society purposes. Misuse of the platform may lead to restricted access.</p>
+  </section>
+
+  <!-- Refund -->
+  <section id="refund">
+    <h2>Cancellation & Refund Policy</h2>
+    <p>All payments made through Nakshatra Aspire are final and non-refundable, except in the case of technical errors or duplicate transactions. For such issues, please contact our support team.</p>
+  </section>
+
+  <!-- Play Store -->
+  <div class="store-section">
+    <a href="https://play.google.com/store/apps/details?id=com.nakshatraaspire" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play">
+    </a>
+    <p>Download the Nakshatra Aspire App on Google Play</p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 The Nakshatra Aspire Vatva Co-operative Housing Service Society Ltd. | All Rights Reserved
+  </footer>
+
+  <!-- Floating Buttons -->
+  <a href="tel:+918780485752" class="call-button" onclick="handleAction('call')">
+    <span style="margin-right:6px;">📞</span>Call
+  </a>
+  <a href="https://wa.me/918780485752?text=Hello%20Nakshatra%20Aspire%20Team" target="_blank" class="whatsapp-button" onclick="handleAction('whatsapp')">
+    <span style="margin-right:6px;">💬</span>WhatsApp
+  </a>
+  <a href="mailto:applicationnakshatra@gmail.com?subject=Hello%20Nakshatra%20Aspire&body=I%20would%20like%20to%20know%20more." class="email-button" onclick="handleAction('email')">
+    <span style="margin-right:6px;">✉️</span>Email
+  </a>
+
+  <!-- QR Modal -->
+  <div id="qrModal">
+    <div>
+      <span onclick="closeModal()">&times;</span>
+      <h3 id="qrTitle" style="color:#E20B1A;margin-bottom:15px;"></h3>
+      <img id="qrImage" src="" alt="QR Code">
+      <p style="margin-top:10px;font-size:14px;color:#333;">Scan to perform the action on your mobile</p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <script>
+    // Scroll animations and active nav
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('nav a');
+    const header = document.querySelector('header');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          navLinks.forEach(link => link.classList.remove('active-link'));
+          const id = entry.target.getAttribute('id');
+          const activeLink = document.querySelector(`nav a[href="#${id}"]`);
+          if (activeLink) activeLink.classList.add('active-link');
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sections.forEach(section => observer.observe(section));
+
+    // Header shadow on scroll
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 20){
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // QR Code & fallback for desktop
+    function handleAction(type){
+      const isMobile = /Mobi|Android/i.test(navigator.userAgent);
+      if(isMobile) return true;
+
+      const qrModal = document.getElementById('qrModal');
+      const qrTitle = document.getElementById('qrTitle');
+      const qrImage = document.getElementById('qrImage');
+
+      let qrText = '';
+      if(type === 'call'){
+        qrTitle.innerText = 'Call 📞';
+        qrText = 'tel:+918780485752';
+      } else if(type === 'whatsapp'){
+        qrTitle.innerText = 'WhatsApp 💬';
+        qrText = 'https://wa.me/918780485752?text=Hello%20Nakshatra%20Aspire%20Team';
+      } else if(type === 'email'){
+        qrTitle.innerText = 'Email ✉️';
+        qrText = 'mailto:applicationnakshatra@gmail.com?subject=Hello%20Nakshatra%20Aspire&body=I%20would%20like%20to%20know%20more.';
+      }
+
+      const qr = new QRious({
+        element: qrImage,
+        value: qrText,
+        size: 200
+      });
+
+      qrModal.style.display = 'flex';
+      return false;
+    }
+
+    function closeModal(){
+      document.getElementById('qrModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
